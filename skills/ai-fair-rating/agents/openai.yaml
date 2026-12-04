@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Fair Rating"
-  short_description: "Intelligence and coding rankings, one model per developer"
+  short_description: "Intelligence and coding rankings by model developer"
   default_prompt: "Use $ai-fair-rating to refresh and show both the Intelligence Index and Coding Agent Index developer rankings."

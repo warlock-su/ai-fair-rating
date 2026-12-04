@@ -1,3 +1,4 @@
+import csv
 import gzip
 import hashlib
 import importlib.util
@@ -67,14 +68,15 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual({row["slug"] for row in rows}, {"fable", "carbon", "astra"})
         self.assertEqual(excluded, [])
 
-    def test_flash_reference_does_not_use_the_previous_27b_release(self):
-        flash = model("flash", 28.580123456789, "alibaba", release={"slug": "qwen3-8-flash-next"})
-        old = model("27b", 20, "alibaba", release={"slug": "qwen3-8-27b"})
-        equal = model("equal", flash["intelligenceIndex"], "other")
-        below = model("below", flash["intelligenceIndex"] - 1e-10, "third")
-        self.assertEqual(rating.reference_model([old, flash])["slug"], "flash")
-        self.assertEqual({row["slug"] for row in rating.select_models([old, flash, equal, below])},
-                         {"flash", "equal"})
+    def test_qwen4_reference_appears_alongside_the_alibaba_winner(self):
+        reference = model("qwen4-35b-a3b", 24.714610711491, "alibaba", release={"slug": "qwen4-35b-a3b"})
+        old = model("flash", 28.580123456789, "alibaba", release={"slug": "qwen3-8-flash-next"})
+        leader = model("qwen4-max", 42, "alibaba")
+        equal = model("equal", reference["intelligenceIndex"], "other")
+        below = model("below", reference["intelligenceIndex"] - 1e-10, "third")
+        rows = rating.select_models([old, reference, leader, equal, below])
+        self.assertEqual([(row["slug"], row.get("rank"), row["is_reference"]) for row in rows],
+                         [("qwen4-max", 1, False), ("equal", 2, False), ("qwen4-35b-a3b", None, True)])
 
     def test_reference_threshold_tracks_current_best_measured_setting(self):
         release = {"slug": rating.REFERENCE_RELEASE}
@@ -87,7 +89,8 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(rating.reference_model(models)["slug"], "reference-xhigh")
         self.assertEqual({r["slug"] for r in rating.select_models(models)}, {"reference-xhigh", "equal", "above"})
         reference["intelligenceIndex"] = 21
-        self.assertEqual([r["slug"] for r in rating.select_models(models)], ["reference-xhigh"])
+        [winner] = rating.select_models(models)
+        self.assertEqual((winner["slug"], winner["rank"], winner["is_reference"]), ("reference-xhigh", 1, True))
 
     def test_missing_reference_score_is_an_error(self):
         for entries in ([], [model("only-unrelated", 50)],
@@ -300,7 +303,8 @@ class SourceTests(unittest.TestCase):
 
     def test_harness_comparison_matches_exact_variant_when_run_omits_effort(self):
         run = agent("devin", "Model Flash", .6, model=None)
-        peer = agent("peer", "Model Flash (Max)", .5, model={"name": "Model Flash (Max)", "effort": {"slug": "max"}})
+        peer = agent("peer", "Model Flash (Max)", .5, model={"name": "Model Flash (Max)",
+                     "effort": {"slug": "max"}, "release": {"shortName": "Model Flash"}})
         other = agent("other", "Model Flash (High)", .4, model={"name": "Model Flash (High)", "effort": {"slug": "high"}})
         comparisons = [{"modelSlug": "model-flash", "modelName": "Model Flash",
                         "rows": [{"row": f"$a:props:benchmarkRows:{i}"} for i in range(2)]}]
@@ -311,13 +315,16 @@ class SourceTests(unittest.TestCase):
             return ('Coding Agent Index v2.1 3 of 3 models<script>self.__next_f.push('
                     + json.dumps([1, flight]) + ')</script>')
 
-        rows, _ = rating.parse_agents_page(page())
         models = [model("flash-max", 40, effort="max", name="Model Flash (Max)", release={"slug": "model-flash"}),
                   model("flash-high", 39, effort="high", name="Model Flash (High)", release={"slug": "model-flash"}),
                   model("flash-without-setting", 41, name="Model Flash", release={"slug": "other-release"})]
-        [winner], _ = rating.select_agents(rows, models)
-        self.assertEqual((winner["agent_id"], winner["slug"], winner["effort"], winner["agent_model_label"]),
-                         ("devin", "flash-max", "max", "Model Flash"))
+        for group_name in ("Model Flash", "Model Flash (Max)"):
+            with self.subTest(group_name=group_name):
+                comparisons[0]["modelName"] = group_name
+                rows, _ = rating.parse_agents_page(page())
+                [winner], _ = rating.select_agents(rows, models)
+                self.assertEqual((winner["agent_id"], winner["slug"], winner["effort"], winner["agent_model_label"]),
+                                 ("devin", "flash-max", "max", "Model Flash"))
         with self.assertRaisesRegex(ValueError, "uniquely match"):
             rating.select_agents(rows, models[1:])
         comparisons[0]["rows"].append({"row": "$a:props:benchmarkRows:2"})
@@ -431,7 +438,7 @@ class OutputTests(unittest.TestCase):
                     inputModalitySpeech=True, inputModalityVideo=True, shortName="DeepSeek V4.1 Flash 1017 (max)",
                     cacheHitPrice=0.006, price1mInputTokens=0.3, price1mOutputTokens=1.2),
                     model("second", 35, "second", isOpenWeights=True, price1mOutputTokens=0,
-                          release={"slug": rating.REFERENCE_RELEASE})]}
+                          release={"slug": rating.REFERENCE_RELEASE}), model("leader", 40, "second")]}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "source.json"
@@ -441,6 +448,7 @@ class OutputTests(unittest.TestCase):
             metadata = json.loads((output / "metadata.json").read_text())
             self.assertEqual(metadata["fetched_at"], snapshot["fetched_at"])
             self.assertEqual(metadata["developers_shown"], 2)
+            self.assertEqual(metadata["bars_shown"], 3)
             self.assertEqual(metadata["minimum_score_inclusive"], 35)
             self.assertEqual(metadata["reference_model"]["slug"], "second")
             self.assertEqual(metadata["excluded_model_families"], ["Fable", "Carbon", "Astra"])
@@ -448,14 +456,18 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(metadata["restricted_effort"], {})
             self.assertGreaterEqual(metadata["layout"]["minimum_flag_value_gap_points"], 6)
             self.assertGreaterEqual(metadata["layout"]["minimum_label_footer_gap_points"], 8)
-            self.assertEqual(metadata["layout"]["input_icons_shown"], 5)
+            self.assertEqual(metadata["layout"]["input_icons_shown"], 6)
             self.assertEqual(metadata["layout"]["open_weight_bars_hatched"], 1)
             self.assertGreaterEqual(metadata["layout"]["minimum_input_icon_bar_clearance_points"], 0)
             self.assertIn("41.123456", (output / "rating.csv").read_text(encoding="utf-8-sig"))
             self.assertIn("text;image;audio;video", (output / "rating.csv").read_text(encoding="utf-8-sig"))
+            with (output / "rating.csv").open(encoding="utf-8-sig", newline="") as stream:
+                self.assertEqual([(row["rank"], row["is_reference"]) for row in csv.DictReader(stream)],
+                                 [("1", "False"), ("2", "False"), ("", "True")])
             svg = (output / "rating.svg").read_text(encoding="utf-8")
             self.assertIn("https://t.me/warlocksu", svg)
             self.assertIn("Исключены семейства: Fable, Carbon, Astra", svg)
+            self.assertIn("Опорная модель", svg)
             self.assertIn("<pattern", svg)
             self.assertRegex(svg, r'font-size: 10px[^>]*>DeepSeek V4\.1 Flash 1017 \(max\)</text>')
             self.assertRegex(svg, r'font-size: 8px[^>]*>\$0\.006 \| \$0\.30 \| \$1\.20</text>')

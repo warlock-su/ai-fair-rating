@@ -1,8 +1,8 @@
 {
   "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-  "fetched_at": "2026-11-24T17:41:02.761097+00:00",
+  "fetched_at": "2026-12-04T10:48:16.478004+00:00",
   "index_version": "2.1",
-  "catalog_entries": 66,
+  "catalog_entries": 68,
   "developers_shown": 12,
   "minimum_score_inclusive": null,
   "score_filter": "none",
@@ -10,7 +10,7 @@
   "public_api_required": true,
   "api_availability_field": "hostModelCount > 0 and aa_public_api_unavailable is False",
   "restricted_effort": {},
-  "snapshot_sha256": "214a23dc38d8bdfdd52fd7122443981e5d4388be435ddf14c70b381747fed5bc",
+  "snapshot_sha256": "ef29bf579d81544e55f0f578d4c5ce78c08e35d1f361afaa7ddd8700368d1cd6",
   "layout": {
     "minimum_flag_value_gap_points": 7.0,
     "minimum_label_footer_gap_points": 23.66,
@@ -22,24 +22,24 @@
   },
   "public_api_markers": {
     "label": "No publicly available API",
-    "source_url": "https://artificialanalysis.ai/_next/static/chunks/86187-75c32cb60b247bdd.js",
-    "source_sha256": "c2b53ff00eb71e6d6d49afa03ae56429c068f3118796cd7707f6e8c5e3d30ff7",
+    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
+    "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0",
     "unavailable_model_ids": [
       "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2"
     ],
     "sources": [
       {
-        "source_url": "https://artificialanalysis.ai/_next/static/chunks/86187-75c32cb60b247bdd.js",
-        "source_sha256": "c2b53ff00eb71e6d6d49afa03ae56429c068f3118796cd7707f6e8c5e3d30ff7"
+        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
+        "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0"
       }
     ]
   },
   "grouped_by": "model_creator.id",
   "routers_included": false,
   "score_scale": "indexScore * 100",
-  "model_catalog_fetched_at": "2026-11-24T17:41:01.867549+00:00",
+  "model_catalog_fetched_at": "2026-12-04T10:48:15.887562+00:00",
   "model_catalog_source_url": "https://artificialanalysis.ai/models",
-  "model_catalog_sha256": "8012c8d6182aefda49178893f10d27deb0dac30ca3739db4108b1bfdcba82ee0",
+  "model_catalog_sha256": "1a842c344df45f4897359842a79de919b8319cae001fdab8292f130011812d56",
   "excluded_configurations": [
     {
       "id": "e9150db5061429910b5341e4f8bdc7a1",

@@ -1,33 +1,34 @@
 {
   "source_url": "https://artificialanalysis.ai/models",
-  "fetched_at": "2026-11-24T17:41:01.867549+00:00",
-  "index_version": "5.0.1",
-  "catalog_entries": 766,
-  "developers_shown": 14,
-  "minimum_score_inclusive": 28.5750026655353,
+  "fetched_at": "2026-12-04T10:48:15.887562+00:00",
+  "index_version": "5.0.2",
+  "catalog_entries": 776,
+  "developers_shown": 18,
+  "minimum_score_inclusive": 24.714610711491,
   "score_filter": "at_least_reference_model",
   "score_status_filter": "any_finite_numeric",
   "public_api_required": true,
   "api_availability_field": "hostModelCount > 0 and aa_public_api_unavailable is False",
   "restricted_effort": {},
-  "snapshot_sha256": "8012c8d6182aefda49178893f10d27deb0dac30ca3739db4108b1bfdcba82ee0",
+  "snapshot_sha256": "1a842c344df45f4897359842a79de919b8319cae001fdab8292f130011812d56",
   "layout": {
     "minimum_flag_value_gap_points": 7.0,
     "minimum_label_footer_gap_points": 9.95,
-    "open_weight_bars_hatched": 8,
-    "input_icons_shown": 33,
+    "open_weight_bars_hatched": 11,
+    "input_icons_shown": 44,
     "input_icons_above_short_bars": 0,
     "minimum_input_icon_gap_points": 3.92,
     "minimum_input_icon_bar_clearance_points": 9.0
   },
   "reference_model": {
-    "slug": "qwen3-8-flash-next",
-    "name": "Qwen3.8-Flash-Next",
-    "score": 28.5750026655353,
-    "effort": null,
-    "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next",
-    "release_slug": "qwen3-8-flash-next"
+    "slug": "qwen4-35b-a3b",
+    "name": "Qwen4 35B A3B (Xhigh)",
+    "score": 24.714610711491,
+    "effort": "xhigh",
+    "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+    "release_slug": "qwen4-35b-a3b"
   },
+  "bars_shown": 19,
   "excluded_model_families": [
     "Fable",
     "Carbon",
@@ -35,15 +36,15 @@
   ],
   "public_api_markers": {
     "label": "No publicly available API",
-    "source_url": "https://artificialanalysis.ai/_next/static/chunks/86187-75c32cb60b247bdd.js",
-    "source_sha256": "c2b53ff00eb71e6d6d49afa03ae56429c068f3118796cd7707f6e8c5e3d30ff7",
+    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
+    "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0",
     "unavailable_model_ids": [
       "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2"
     ],
     "sources": [
       {
-        "source_url": "https://artificialanalysis.ai/_next/static/chunks/86187-75c32cb60b247bdd.js",
-        "source_sha256": "c2b53ff00eb71e6d6d49afa03ae56429c068f3118796cd7707f6e8c5e3d30ff7"
+        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
+        "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0"
       }
     ]
   }

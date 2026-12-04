@@ -1,12 +1,12 @@
 # AI Fair Rating
 
-**Один разработчик — одна лучшая измеренная модель, доступная по API.**
+**Одно место в рейтинге на разработчика по лучшему измеренному результату модели с API.**
 
-Skill и один Python-скрипт строят два рейтинга: [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) и [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). Режимы и версии одной компании не занимают несколько мест на графике.
+Skill и один Python-скрипт строят [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) и [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). На графике Intelligence Index также показана опорная модель.
 
-Данные графиков получены **24 ноября 2026 года**. В Intelligence Index v5.0.1 вошли **14 разработчиков** с порогом Qwen3.8-Flash-Next **28,58 балла** и исключениями Fable, Carbon и Astra. В Coding Agent Index v2.1 вошли **12 разработчиков**.
+Данные получены **4 декабря 2026 года**. В Intelligence Index v5.0.2 вошли **18 разработчиков** с порогом **24,71 балла** и исключениями Fable, Carbon и Astra. Alibaba заняла шестое место с Qwen4 Max (**42,79 балла**). Qwen4-35B-A3B (Xhigh) задаёт порог и показана отдельным столбцом. В Coding Agent Index v2.1 вошли **12 разработчиков**.
 
-Google вышла на первое место в обоих индексах с **Gemini 4 Neon (Xhigh)**. В Intelligence Index модель набрала **61,40 балла**. В Coding Agent Index она набрала **58,64 балла** в Antigravity CLI и опередила Anthropic на **0,17 балла**. [Данные по моделям](https://artificialanalysis.ai/models) · [Данные по coding-агентам](https://artificialanalysis.ai/agents/coding-agents)
+Google занимает первое место в обоих индексах с **Gemini 4 Neon (Xhigh)**. В Intelligence Index модель набрала **61,55 балла**. В Coding Agent Index она набрала **58,64 балла** в Antigravity CLI и опередила Anthropic на **0,17 балла**. [Данные по моделям](https://artificialanalysis.ai/models) · [Данные по coding-агентам](https://artificialanalysis.ai/agents/coding-agents)
 
 ![AI Fair Rating](examples/rating.png)
 
@@ -21,9 +21,9 @@ Google вышла на первое место в обоих индексах с
 3. У модели должен быть хотя бы один API-провайдер в каталоге AA: **`hostModelCount > 0`**, и она **не должна иметь пометку «No publicly available API»**. В текущем формате AA публикует явный список провайдеров `hosts`: при свежей загрузке скрипт проверяет его структуру и уникальность slug, сохраняет список и записывает его длину в `hostModelCount`. Если источник также передаёт число, оно должно совпадать с длиной списка. Сохранённые снимки не дополняются задним числом. Явная пометка имеет приоритет над числом провайдеров. Отсутствие данных или неверный формат вызывают понятную ошибку. Доступность не определяется по цене, названию модели, открытым весам или одному лишь числу провайдеров.
 4. Для всех компаний разрешены любые доступные по API режимы рассуждения, включая **max**. Только в Intelligence Index по запросу автора исключены семейства **Fable, Carbon и Astra**: отдельные слова в исходном названии AA без учёта регистра, все релизы и режимы. Исключения указаны на графике и в `metadata.json` как `excluded_model_families`.
 5. По `creator.id` выбирается одна модель с максимальным исходным баллом среди оставшихся подходящих моделей.
-6. Минимальный результат — **текущий балл Qwen3.8-Flash-Next** (релиз `qwen3-8-flash-next`, название запрошенной Qwen3.8 Flash в AA) в лучшем доступном по API режиме. Проходят модели с таким же или более высоким баллом. Порог пересчитывается из того же снимка AA при каждом запуске; фиксированного числа нет. Отбор и сортировка выполняются до округления; подписи показывают два знака.
+6. Минимальный результат — **текущий балл Qwen4-35B-A3B** (релиз `qwen4-35b-a3b`) в лучшем доступном по API режиме. Проходят модели с таким же или более высоким баллом. Порог пересчитывается из того же снимка AA при каждом запуске. Отбор и сортировка выполняются с исходной точностью, на графике показаны два знака после запятой.
 
-Qwen3.8-Flash-Next выбрана опорной моделью для отсечения Intelligence Index. На графике указаны опорная модель и её балл; в `metadata.json` сохраняются точный балл, режим, slug и ссылка. Если числового API-результата опорной модели нет, скрипт выдаёт ошибку, не заменяя порог старым числом. Отдельный столбец для опорной модели не добавляется, если у Alibaba есть более сильная подходящая модель.
+Qwen4-35B-A3B помечена на графике подписью «Опорная модель» и полем `is_reference` в CSV. Если у Alibaba в рейтинг проходит другая модель, опорная модель добавляется отдельным столбцом вне зачёта, с пустым полем `rank` в CSV. В `metadata.json` сохраняются точный балл порога, режим, slug, ссылка, число разработчиков и число столбцов. При отсутствии числового API-результата опорной модели скрипт выдаёт ошибку.
 
 Страны и названия разработчиков берутся из самого источника. Количество компаний меняется с обновлением данных. Это сравнение достижений в одном индексе при указанных настройках; оно не утверждает равный вычислительный бюджет или доступность модели в определённой подписке. Название режима max само по себе не доказывает мультиагентность.
 
@@ -43,9 +43,9 @@ AA хранит список моделей с пометкой «No publicly av
 
 Для Coding Agent Index берётся опубликованный `indexScore × 100` без округления до отбора. Принимается любой числовой балл; записи без балла исключаются. Балл вне исходной шкалы 0..1 вызывает ошибку.
 
-Модель сопоставляется с полным каталогом по разработчику и точному имени/короткому имени без учёта регистра. Релизы и режимы не подменяются; неоднозначность вызывает ошибку. Из каталога берутся доступность API (`hostModelCount > 0` и отсутствие пометки «No publicly available API»), страна, открытые веса и типы ввода. Балл Intelligence Index при этом не используется: для coding-рейтинга он может отсутствовать. После отбора выбирается одна лучшая конфигурация на разработчика, **без порога по баллам**, включая нулевые результаты. Порог Qwen3.8-Flash-Next и исключения Fable, Carbon, Astra действуют только в Intelligence Index.
+Модель сопоставляется с полным каталогом по разработчику и точному имени/короткому имени без учёта регистра. Релизы и режимы не подменяются; неоднозначность вызывает ошибку. Из каталога берутся доступность API (`hostModelCount > 0` и отсутствие пометки «No publicly available API»), страна, открытые веса и типы ввода. Балл Intelligence Index при этом не используется: для coding-рейтинга он может отсутствовать. После отбора выбирается одна лучшая конфигурация на разработчика, **без порога по баллам**, включая нулевые результаты. Порог Qwen4-35B-A3B и исключения Fable, Carbon, Astra действуют только в Intelligence Index.
 
-Если в строке указано только общее имя группы, скрипт ищет точный ID запуска в разделе [Harness Comparisons](https://artificialanalysis.ai/agents/coding-agents#harness-comparisons). Если там указан один и тот же вариант для сравнений, скрипт сверяет разработчика, релиз, точное имя и режим с каталогом. Связь сохраняется в снимке и метаданных, исходная подпись остаётся в CSV.
+Если в строке указано только имя группы или короткое имя релиза, скрипт ищет точный ID запуска в разделе [Harness Comparisons](https://artificialanalysis.ai/agents/coding-agents#harness-comparisons). Если там указан один и тот же вариант для сравнений, скрипт сверяет разработчика, релиз, точное имя и режим с каталогом. Связь сохраняется в снимке и метаданных, исходная подпись остаётся в CSV.
 
 Иконки ввода и штриховка описывают модель, а не дополнительные возможности оболочки.
 
@@ -84,7 +84,7 @@ python skills/ai-fair-rating/scripts/rating.py --output output
 | --- | --- |
 | `rating.png` | График для публикации |
 | `rating.svg` | Масштабируемая версия; контакты кликабельны |
-| `rating.csv` | Модели, страны, точные баллы, режимы, число API-провайдеров, типы ввода (`text;image;audio;video`), открытые веса и ссылки |
+| `rating.csv` | Модели, места, страны, точные баллы, режимы, API-провайдеры, типы ввода, открытые веса, ссылки и признак опорной модели |
 | `metadata.json` | Дата получения данных, версия индекса, опорная модель и точный порог, правила и проверка вёрстки |
 | `snapshot.json` | Исходный снимок для воспроизводимого построения |
 
@@ -96,7 +96,7 @@ python skills/ai-fair-rating/scripts/rating.py --output output
 python skills/ai-fair-rating/scripts/rating.py --snapshot output/snapshot.json --agents-snapshot output/coding-agents/snapshot.json --output output/replay
 ```
 
-Дата исходного снимка сохраняется. Порог Intelligence Index берётся у Qwen3.8-Flash-Next из этого же снимка. Новые флаги при необходимости загружаются отдельно; уже используемые флаги входят в skill.
+Дата исходного снимка сохраняется. Для Intelligence Index нужен снимок с числовым API-результатом Qwen4-35B-A3B. Порог берётся из этого же снимка. Новые флаги при необходимости загружаются отдельно; уже используемые флаги входят в skill.
 
 Необязательные параметры:
 
@@ -147,4 +147,4 @@ python -m unittest discover -s tests -v
 
 Код и инструкции: [MIT](LICENSE). Флаги: Twemoji 14.0.2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Twitter, Inc. and other contributors; [атрибуция](skills/ai-fair-rating/assets/flags/ATTRIBUTION.md).
 
-AI Fair Rating is a reusable agent skill and CLI that builds both Artificial Analysis Intelligence Index and Coding Agent Index charts by default. Each model developer's best measured API result, unrestricted reasoning effort, and reproducible snapshots. Intelligence excludes the user-requested Fable, Carbon and Astra families, then selects each developer's best remaining model at or above the current best measured API result of Qwen3.8-Flash-Next. Coding Agent scores have no minimum or model-family exclusions. Coding charts exclude mixed-model routers and unavailable configurations and name the evaluated harness. The skill instructions are in English; chart labels and this guide are in Russian.
+AI Fair Rating is a reusable agent skill and CLI that builds both Artificial Analysis Intelligence Index and Coding Agent Index charts by default. It ranks each developer by their best measured API result and supports reproducible snapshots. Intelligence excludes the user-requested Fable, Carbon and Astra families and uses the best measured API result of Qwen4-35B-A3B as an inclusive threshold. The reference appears on the Intelligence chart, with a separate unranked bar when Alibaba has another winner. Coding Agent scores have no minimum or model-family exclusions. Coding charts exclude mixed-model routers and unavailable configurations and name the evaluated harness. The skill instructions are in English. Chart labels and this guide are in Russian.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Intelligence and Coding Agent rankings, one measured API model per developer."""
+"""Build Intelligence and Coding Agent rankings from measured API results."""
 
 import argparse
 import csv
@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 
 SOURCE = "https://artificialanalysis.ai/models"
 AGENT_SOURCE = "https://artificialanalysis.ai/agents/coding-agents"
-REFERENCE_RELEASE = "qwen3-8-flash-next"
+REFERENCE_RELEASE = "qwen4-35b-a3b"
 INTELLIGENCE_EXCLUDED_FAMILIES = ("Fable", "Carbon", "Astra")
 SKILL_DIR = Path(__file__).resolve().parents[1]
 FLAG_SOURCE = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"
@@ -142,11 +142,11 @@ def record_harness_comparison_models(rows, groups):
                 or entry["row"].get("id") not in by_id for entry in entries):
             raise ValueError("Invalid run reference in Coding Agent Harness Comparisons; update the source parser.")
         members = [by_id[entry["row"]["id"]] for entry in entries]
-        unnamed = [row for row in members if "model" in row and row["model"] is None
-                   and row.get("display", {}).get("model") == group["modelName"]]
+        unnamed = [row for row in members if "model" in row and row["model"] is None]
         if not unnamed:
             continue
         variants = set()
+        release_labels = {group["modelName"]}
         for row in members:
             variant = row.get("model")
             if variant is None:
@@ -157,13 +157,17 @@ def record_harness_comparison_models(rows, groups):
             if not isinstance(name, str) or not name or not isinstance(effort, str) or not effort:
                 raise ValueError(f"Missing exact model variant in Harness Comparisons for {group['modelSlug']!r}.")
             variants.add((name, effort))
+            release = variant.get("release")
+            if isinstance(release, dict) and isinstance(release.get("shortName"), str):
+                release_labels.add(release["shortName"])
         if len(variants) != 1:
             raise ValueError(f"Cannot uniquely identify the Harness Comparisons variant for {group['modelSlug']!r}.")
         name, effort = variants.pop()
-        if name == group["modelName"]:
-            continue
         match = {"release_slug": group["modelSlug"], "name": name, "effort": effort}
         for row in unnamed:
+            label = row.get("display", {}).get("model")
+            if not isinstance(label, str) or label == name or label not in release_labels:
+                continue
             if "aa_harness_comparison_model" in row:
                 raise ValueError(f"Multiple Harness Comparisons model assignments for {row['id']}.")
             row["aa_harness_comparison_model"] = match
@@ -348,10 +352,13 @@ def excluded_intelligence_family(model):
                  if re.search(r"\b" + re.escape(family) + r"\b", model["name"], re.IGNORECASE)), None)
 
 
-def select_models(models, min_score=None):
+def select_models(models, min_score=None, *, reference=None):
     if min_score is None:
-        min_score = reference_model(models)["score"]
+        if reference is None:
+            reference = reference_model(models)
+        min_score = reference["score"]
     candidates = []
+    reference_row = None
     for model in models:
         score = model.get("intelligenceIndex")
         if not finite_number(score) or excluded_intelligence_family(model):
@@ -359,8 +366,15 @@ def select_models(models, min_score=None):
         candidate = model_details(model)
         if candidate:
             candidate.update({field: model.get(field) for field in API_PRICE_FIELDS})
-            candidates.append({**candidate, "score": score})
-    return best_per_developer(candidates, min_score)
+            candidate["score"] = score
+            candidate["is_reference"] = reference is not None and candidate["slug"] == reference["slug"]
+            if candidate["is_reference"]:
+                reference_row = candidate
+            candidates.append(candidate)
+    rows = best_per_developer(candidates, min_score)
+    if reference_row is not None and reference_row not in rows:
+        rows.append(reference_row)
+    return rows
 
 
 def model_name_key(name):
@@ -542,6 +556,8 @@ def render_chart(rows, snapshot, output, reference, telegram, website, coding=Fa
     for tick, row in zip(tick_labels, rows):
         tick.set_transform(tick.get_transform() + shift)
         model_lines = textwrap.wrap(row["short_name"].replace(" with fallback", "; fallback"), 32)
+        if row.get("is_reference"):
+            model_lines.append("Опорная модель")
         detail = ("\n".join(textwrap.wrap(row["agent"], 37)) if coding else
                   " | ".join(format_api_price(row, field) for field in API_PRICE_FIELDS))
         model_offset = 14 * len(tick.get_text().splitlines())
@@ -567,7 +583,7 @@ def render_chart(rows, snapshot, output, reference, telegram, website, coding=Fa
              "Рейтинг лучших разработчиков AI по их лучшей модели",
              fontproperties=regular, fontsize=15, color="#414a56")
     rule = ("Одна конфигурация на разработчика модели · без роутеров · API · без порога по баллам" if coding else
-            f"Одна лучшая модель на компанию · API · результат ≥ {reference['name']} ({reference['score']:.2f})")
+            f"Лучшие модели разработчиков · API · порог {reference['score']:.2f} · {reference['name']}")
     fig.text(.062, .862, rule,
              fontproperties=regular, fontsize=11.5, color="#515965")
     if not coding:
@@ -591,7 +607,8 @@ def render_chart(rows, snapshot, output, reference, telegram, website, coding=Fa
                             frameon=False, pad=0)
     fig.add_artist(legend)
     data_date = datetime.fromisoformat(snapshot["fetched_at"]).strftime("%d.%m.%Y")
-    footer_label = fig.text(.062, .064, f"{len(rows)} разработчиков · индекс v{snapshot['index_version']} · данные AA: {data_date} (UTC)",
+    developers_shown = len({row["creator_id"] for row in rows})
+    footer_label = fig.text(.062, .064, f"{developers_shown} разработчиков · индекс v{snapshot['index_version']} · данные AA: {data_date} (UTC)",
                             fontproperties=regular, fontsize=11, color="#515965")
     if not coding:
         footer_label = fig.text(.062, .085,
@@ -691,13 +708,16 @@ def write_result(rows, snapshot, output, args, coding=False, model_snapshot=None
               "input_modalities", "open_weights", "url"]
     if coding:
         fields += ["agent", "agent_id", "agent_model_label", "agent_url"]
+    else:
+        fields += ["is_reference"]
     with (output / "rating.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows({**row, "input_modalities": ";".join(row["input_modalities"])} for row in rows)
     (output / "snapshot.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
     metadata = {key: snapshot[key] for key in ("source_url", "fetched_at", "index_version")}
-    metadata.update({"catalog_entries": len(snapshot["agents" if coding else "models"]), "developers_shown": len(rows),
+    developers_shown = len({row["creator_id"] for row in rows})
+    metadata.update({"catalog_entries": len(snapshot["agents" if coding else "models"]), "developers_shown": developers_shown,
                      "minimum_score_inclusive": reference["score"] if reference else None,
                      "score_filter": "at_least_reference_model" if reference else "none",
                      "score_status_filter": "any_finite_numeric",
@@ -708,6 +728,7 @@ def write_result(rows, snapshot, output, args, coding=False, model_snapshot=None
                      "layout": layout})
     if reference:
         metadata["reference_model"] = reference
+        metadata["bars_shown"] = len(rows)
     if not coding:
         metadata["excluded_model_families"] = list(INTELLIGENCE_EXCLUDED_FAMILIES)
     catalog = model_snapshot if coding else snapshot
@@ -726,7 +747,7 @@ def write_result(rows, snapshot, output, args, coding=False, model_snapshot=None
             metadata["harness_comparison_model_matches"] = {
                 "source_url": AGENT_SOURCE + "#harness-comparisons", "models_by_configuration": comparison_models}
     (output / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{'Coding agents' if coding else 'Intelligence'}: {len(rows)} developers from {metadata['catalog_entries']} entries; "
+    print(f"{'Coding agents' if coding else 'Intelligence'}: {developers_shown} developers from {metadata['catalog_entries']} entries; "
           f"AA v{snapshot['index_version']}; data {snapshot['fetched_at']}")
     print(f"Chart: {output / 'rating.png'}")
 
@@ -745,7 +766,7 @@ def main(argv=None):
         raise ValueError("Snapshot must contain models, fetched_at, index_version, and source_url.")
     datetime.fromisoformat(snapshot["fetched_at"])
     reference = reference_model(snapshot["models"]) if args.only != "coding-agents" else None
-    rows = select_models(snapshot["models"], reference["score"]) if reference else None
+    rows = select_models(snapshot["models"], reference=reference) if reference else None
     agents_snapshot = None
     if args.only != "models":
         agents_snapshot = json.loads(args.agents_snapshot.read_text(encoding="utf-8")) if args.agents_snapshot else fetch_agents_snapshot()
