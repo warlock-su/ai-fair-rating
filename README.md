@@ -54,7 +54,7 @@ AA хранит список моделей с пометкой «No publicly av
 Нужен Python 3.10+; API-ключ не требуется.
 
 ```bash
-git clone https://github.com/MetaWarlock/ai-fair-rating.git
+git clone https://github.com/warlock-su/ai-fair-rating.git
 cd ai-fair-rating
 python -m venv .venv
 ```
