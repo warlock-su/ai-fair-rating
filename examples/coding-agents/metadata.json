@@ -1,8 +1,8 @@
 {
   "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-  "fetched_at": "2026-12-04T10:48:16.478004+00:00",
+  "fetched_at": "2026-12-14T04:24:21.608114+00:00",
   "index_version": "2.1",
-  "catalog_entries": 68,
+  "catalog_entries": 51,
   "developers_shown": 12,
   "minimum_score_inclusive": null,
   "score_filter": "none",
@@ -10,7 +10,7 @@
   "public_api_required": true,
   "api_availability_field": "hostModelCount > 0 and aa_public_api_unavailable is False",
   "restricted_effort": {},
-  "snapshot_sha256": "ef29bf579d81544e55f0f578d4c5ce78c08e35d1f361afaa7ddd8700368d1cd6",
+  "snapshot_sha256": "5f4bf4a6e2babd188cf217f78216d15c98b41ffba9f46abbd25a11d07c16585e",
   "layout": {
     "minimum_flag_value_gap_points": 7.0,
     "minimum_label_footer_gap_points": 23.66,
@@ -22,44 +22,50 @@
   },
   "public_api_markers": {
     "label": "No publicly available API",
-    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
-    "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0",
+    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/075ur7wl0_zvd.js",
+    "source_sha256": "245b8883c64e684a70f30fed69028a1e02381cd8ec36cc282b75c911ec7aa64d",
     "unavailable_model_ids": [
-      "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2"
+      "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
+      "ebc6fe75-1350-43c7-b456-63c3a959bdee"
     ],
     "sources": [
       {
-        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/14pnooqbuwr5k.js",
-        "source_sha256": "bf0878d536530ffbd18cf952661eb7b8dc10d525d60ae83c006fa88a0c995fa0"
+        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/075ur7wl0_zvd.js",
+        "source_sha256": "245b8883c64e684a70f30fed69028a1e02381cd8ec36cc282b75c911ec7aa64d"
       }
     ]
   },
   "grouped_by": "model_creator.id",
   "routers_included": false,
   "score_scale": "indexScore * 100",
-  "model_catalog_fetched_at": "2026-12-04T10:48:15.887562+00:00",
+  "model_catalog_fetched_at": "2026-12-14T04:24:19.777456+00:00",
   "model_catalog_source_url": "https://artificialanalysis.ai/models",
-  "model_catalog_sha256": "1a842c344df45f4897359842a79de919b8319cae001fdab8292f130011812d56",
+  "model_catalog_sha256": "bd2d44cc2a75e08a80771a6ec7e6e3eb77e614b4b29d28d4244d938a1465d20b",
   "excluded_configurations": [
+    {
+      "id": "5dfda0c81da51afcbeb49869c14445b2",
+      "label": "Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High",
+      "reason": "mixed_model_router"
+    },
     {
       "id": "e9150db5061429910b5341e4f8bdc7a1",
       "label": "Muse Code - Muse Wonder Full (Max)",
       "reason": "unavailable_configuration"
     },
     {
-      "id": "5dfda0c81da51afcbeb49869c14445b2",
-      "label": "Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High",
+      "id": "67d0d20f297e10e1de111e2291ceebed",
+      "label": "GitHub Copilot - Copilot Fusion (max)",
       "reason": "mixed_model_router"
+    },
+    {
+      "id": "00d00ed401f759e666d469a0f7e99133",
+      "label": "GitHub Copilot - MAI Code 2.1 (Max)",
+      "reason": "unavailable_configuration"
+    },
+    {
+      "id": "018a76df24f4269c568214cea47695e6",
+      "label": "GitHub Copilot - MAI Code 2",
+      "reason": "unavailable_configuration"
     }
-  ],
-  "harness_comparison_model_matches": {
-    "source_url": "https://artificialanalysis.ai/agents/coding-agents#harness-comparisons",
-    "models_by_configuration": {
-      "ccbc84fee48d3dad8838002184be5448": {
-        "release_slug": "glm-5-3-flash",
-        "name": "GLM-5.3-Flash (Max)",
-        "effort": "max"
-      }
-    }
-  }
+  ]
 }

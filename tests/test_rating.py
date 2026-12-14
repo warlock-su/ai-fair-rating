@@ -331,6 +331,22 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "uniquely identify.*Harness Comparisons variant"):
             rating.parse_agents_page(page())
 
+    def test_direct_harness_comparison_rows_do_not_expand_the_ranked_catalog(self):
+        run = agent("indexed", "Model Flash", .6, model=None)
+        comparison_only = agent("comparison-only", "Model Flash (Max)", .9, model={
+            "name": "Model Flash (Max)", "effort": {"slug": "max"}, "release": {"shortName": "Model Flash"}})
+        comparisons = [{"modelSlug": "model-flash", "modelName": "Model Flash (Max)",
+                        "rows": [run, comparison_only]}]
+        record = ["$", "div", None, {"benchmarkRows": [run], "comparisons": comparisons}]
+        page = ('Coding Agent Index v2.1 1 of 1 models<script>self.__next_f.push('
+                + json.dumps([1, 'a:' + json.dumps(record) + '\n']) + ')</script>')
+
+        rows, _ = rating.parse_agents_page(page)
+        catalog = [model("flash-max", 40, effort="max", name="Model Flash (Max)", release={"slug": "model-flash"})]
+        [winner], _ = rating.select_agents(rows, catalog)
+        self.assertEqual([row["id"] for row in rows], ["indexed"])
+        self.assertEqual((winner["agent_id"], winner["score"], winner["effort"]), ("indexed", 60, "max"))
+
     def test_public_payload_decoding(self):
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

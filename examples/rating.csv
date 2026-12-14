@@ -2,19 +2,19 @@
 1,Google,us,Gemini 4 Neon (Xhigh),61.5497642907825,xhigh,1,text;image;audio;video,False,https://artificialanalysis.ai/models/gemini-4-neon,False
 2,Anthropic,us,"Claude Opus 5.5 (Max, Default Fallback)",59.1249717392035,max,4,text;image,False,https://artificialanalysis.ai/models/claude-opus-5-5,False
 3,OpenAI,us,GPT-6.2 Sol (Max),57.2576209885477,max,1,text;image,False,https://artificialanalysis.ai/models/gpt-6-2-sol,False
-4,Kimi,cn,Kimi K3.1 Pro,46.553633775429,max,19,text;image,True,https://artificialanalysis.ai/models/kimi-k3-1-pro,False
-5,Meta,us,Muse Wonder (Max),43.7263377513583,max,1,text;image;audio;video,False,https://artificialanalysis.ai/models/muse-wonder,False
-6,Alibaba,cn,Qwen4 Max,42.7904442277464,xhigh,1,text;image;video,False,https://artificialanalysis.ai/models/qwen4-max,False
-7,Z AI,cn,GLM-5.4 (Max),41.6819477980116,max,1,text;image;video,False,https://artificialanalysis.ai/models/glm-5-4,False
-8,StepFun,cn,Step 5,40.3986490634184,,1,text;image,False,https://artificialanalysis.ai/models/step-5,False
-9,Amazon,us,Amazon Ergo,38.0205690673569,,1,text,True,https://artificialanalysis.ai/models/amazon-ergo,False
-10,SpaceXAI,us,Grok 4.7 (Xhigh),35.3663261006589,xhigh,1,text;image,False,https://artificialanalysis.ai/models/grok-4-7,False
-11,Tencent,cn,Tencent Hy4,34.5713610139983,,1,text;image,True,https://artificialanalysis.ai/models/tencent-hy4,False
-12,DeepSeek,cn,DeepSeek V4.1 Flash 1017 (Max),32.4041772319906,max,23,text;image,True,https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017,False
-13,Baidu,cn,ERNIE 5.5 Flash Preview,31.2872256906399,high,1,text,True,https://artificialanalysis.ai/models/ernie-5-5-flash,False
-14,Thinking Machines,us,Inkling 2 Small,30.6791832004009,,5,text;image,True,https://artificialanalysis.ai/models/inkling-2-small,False
-15,Xiaomi,cn,MiMo-V2.6-Pro,29.9402883598371,,4,text;image;audio;video,True,https://artificialanalysis.ai/models/mimo-v2-6-pro,False
-16,InclusionAI,cn,Ling 3.1 Flash 1019,29.654715329433,,1,text,True,https://artificialanalysis.ai/models/ling-3-1-flash,False
-17,MiniMax,cn,MiniMax-M3.1-Flash,29.0595214290458,max,12,text;image,True,https://artificialanalysis.ai/models/minimax-m3-1-flash,False
+4,MiniMax,cn,MiniMax-M4 (Max),46.6982704751241,max,1,text;image,False,https://artificialanalysis.ai/models/minimax-m4,False
+5,Kimi,cn,Kimi K3.1 Pro,46.553633775429,max,19,text;image,True,https://artificialanalysis.ai/models/kimi-k3-1-pro,False
+6,Meta,us,Muse Wonder (Max),43.7263377513583,max,1,text;image;audio;video,False,https://artificialanalysis.ai/models/muse-wonder,False
+7,Alibaba,cn,Qwen4 Max,42.7904442277464,xhigh,1,text;image;video,False,https://artificialanalysis.ai/models/qwen4-max,False
+8,Z AI,cn,GLM-5.4 (Max),41.6819477980116,max,12,text;image;video,False,https://artificialanalysis.ai/models/glm-5-4,False
+9,StepFun,cn,Step 5,40.3986490634184,,1,text;image,False,https://artificialanalysis.ai/models/step-5,False
+10,Amazon,us,Amazon Ergo,38.0205690673569,,3,text,True,https://artificialanalysis.ai/models/amazon-ergo,False
+11,SpaceXAI,us,Grok 4.7 (Xhigh),35.3663261006589,xhigh,1,text;image,False,https://artificialanalysis.ai/models/grok-4-7,False
+12,Tencent,cn,Tencent Hy4,34.5713610139983,,1,text;image,True,https://artificialanalysis.ai/models/tencent-hy4,False
+13,InclusionAI,cn,Ling 3.2 Flash,32.6594496648168,,1,text;image;video,True,https://artificialanalysis.ai/models/ling-3-2-flash,False
+14,DeepSeek,cn,DeepSeek V4.1 Flash 1017 (Max),32.4041772319906,max,23,text;image,True,https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017,False
+15,Baidu,cn,ERNIE 5.5 Flash Preview,31.2872256906399,high,1,text,True,https://artificialanalysis.ai/models/ernie-5-5-flash,False
+16,Thinking Machines,us,Inkling 2 Small,30.6791832004009,,5,text;image,True,https://artificialanalysis.ai/models/inkling-2-small,False
+17,Xiaomi,cn,MiMo-V2.6-Pro,29.9402883598371,,4,text;image;audio;video,True,https://artificialanalysis.ai/models/mimo-v2-6-pro,False
 18,Mistral,fr,Mistral Large 4 (High),26.1249946754784,high,1,text;image,True,https://artificialanalysis.ai/models/mistral-large-4,False
 ,Alibaba,cn,Qwen4 35B A3B (Xhigh),24.714610711491,xhigh,1,text;image;video,True,https://artificialanalysis.ai/models/qwen4-35b-a3b,True

@@ -137,12 +137,15 @@ def record_harness_comparison_models(rows, groups):
                 isinstance(group.get(key), str) and group[key] for key in ("modelSlug", "modelName")):
             raise ValueError("Missing model identity in Coding Agent Harness Comparisons; update the source parser.")
         entries = group.get("rows")
-        if not isinstance(entries, list) or not entries or any(
-                not isinstance(entry, dict) or not isinstance(entry.get("row"), dict)
-                or entry["row"].get("id") not in by_id for entry in entries):
+        if not isinstance(entries, list) or not entries:
+            raise ValueError("Missing runs in Coding Agent Harness Comparisons; update the source parser.")
+        members = [entry.get("row", entry) if isinstance(entry, dict) else None for entry in entries]
+        if any(not isinstance(member, dict) or not isinstance(member.get("id"), str)
+               or not member["id"] or "model" not in member for member in members):
             raise ValueError("Invalid run reference in Coding Agent Harness Comparisons; update the source parser.")
-        members = [by_id[entry["row"]["id"]] for entry in entries]
-        unnamed = [row for row in members if "model" in row and row["model"] is None]
+        # Comparison-only runs can identify a model variant. Only benchmarkRows enter the ranking.
+        members = [by_id.get(member["id"], member) for member in members]
+        unnamed = [row for row in members if row["id"] in by_id and "model" in row and row["model"] is None]
         if not unnamed:
             continue
         variants = set()

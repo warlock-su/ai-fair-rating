@@ -4,7 +4,7 @@
 
 Skill и один Python-скрипт строят [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) и [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). На графике Intelligence Index также показана опорная модель.
 
-Данные получены **4 декабря 2026 года**. В Intelligence Index v5.0.2 вошли **18 разработчиков** с порогом **24,71 балла** и исключениями Fable, Carbon и Astra. Alibaba заняла шестое место с Qwen4 Max (**42,79 балла**). Qwen4-35B-A3B (Xhigh) задаёт порог и показана отдельным столбцом. В Coding Agent Index v2.1 вошли **12 разработчиков**.
+Данные получены **14 декабря 2026 года**. В Intelligence Index v5.0.2 вошли **18 разработчиков** с порогом **24,71 балла** и исключениями Fable, Carbon и Astra. Alibaba заняла седьмое место с Qwen4 Max (**42,79 балла**). Qwen4-35B-A3B (Xhigh) задаёт порог и показана отдельным столбцом. В Coding Agent Index v2.1 вошли **12 разработчиков**.
 
 Google занимает первое место в обоих индексах с **Gemini 4 Neon (Xhigh)**. В Intelligence Index модель набрала **61,55 балла**. В Coding Agent Index она набрала **58,64 балла** в Antigravity CLI и опередила Anthropic на **0,17 балла**. [Данные по моделям](https://artificialanalysis.ai/models) · [Данные по coding-агентам](https://artificialanalysis.ai/agents/coding-agents)
 
