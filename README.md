@@ -4,9 +4,9 @@
 
 Skill и один Python-скрипт строят [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) и [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). На графике Intelligence Index также показана опорная модель.
 
-Данные получены **14 декабря 2026 года**. В Intelligence Index v5.0.2 вошли **18 разработчиков** с порогом **24,71 балла** и исключениями Fable, Carbon и Astra. Alibaba заняла седьмое место с Qwen4 Max (**42,79 балла**). Qwen4-35B-A3B (Xhigh) задаёт порог и показана отдельным столбцом. В Coding Agent Index v2.1 вошли **12 разработчиков**.
+Данные получены **19 декабря 2026 года**. В Intelligence Index v5.1 вошли **18 разработчиков** с порогом **23,92 балла** и исключениями Fable, Carbon и Astra. Alibaba заняла седьмое место с Qwen4 Max (**39,24 балла**). Qwen4-35B-A3B (Xhigh) задаёт порог и показана отдельным столбцом. В Coding Agent Index v2.1 вошли **13 разработчиков**.
 
-Google занимает первое место в обоих индексах с **Gemini 4 Neon (Xhigh)**. В Intelligence Index модель набрала **61,55 балла**. В Coding Agent Index она набрала **58,64 балла** в Antigravity CLI и опередила Anthropic на **0,17 балла**. [Данные по моделям](https://artificialanalysis.ai/models) · [Данные по coding-агентам](https://artificialanalysis.ai/agents/coding-agents)
+Google занимает первое место в обоих индексах с **Gemini 4 Neon (Xhigh)**. В Intelligence Index модель набрала **59,10 балла**. В Coding Agent Index она набрала **58,64 балла** в Antigravity CLI и опередила Anthropic на **0,17 балла**. [Данные по моделям](https://artificialanalysis.ai/models) · [Данные по coding-агентам](https://artificialanalysis.ai/agents/coding-agents)
 
 ![AI Fair Rating](examples/rating.png)
 
@@ -27,7 +27,7 @@ Qwen4-35B-A3B помечена на графике подписью «Опорн
 
 Страны и названия разработчиков берутся из самого источника. Количество компаний меняется с обновлением данных. Это сравнение достижений в одном индексе при указанных настройках; оно не утверждает равный вычислительный бюджет или доступность модели в определённой подписке. Название режима max само по себе не доказывает мультиагентность.
 
-Например, Muse Wonder Full не проходит общий фильтр из-за явной пометки AA об отсутствии публичного API. Для Meta выбирается обычная Muse Wonder. Если Full станет доступна по API согласно данным AA и получит лучший измеренный балл, она сможет попасть в рейтинг без изменения правил или кода.
+В этом снимке у Muse Wonder Full (Max) нет API-провайдеров в каталоге AA. Для Meta в Intelligence Index выбрана Muse Wonder (Max).
 
 AA хранит список моделей с пометкой «No publicly available API» отдельно от каталога провайдеров — в публичном JavaScript-клиенте сайта. Скрипт читает этот список как данные, сопоставляет точные ID и сохраняет признак `aa_public_api_unavailable` в снимке. Список, ссылка на его источник и хеш исходного файла записываются в метаданные обоих рейтингов. Одинаковые копии списка в нескольких JavaScript-файлах допускаются только при полном совпадении наборов ID; ссылки и хеши всех копий сохраняются в `public_api_markers.sources`. Если списки расходятся или их формат меняется, построение завершается с ошибкой. Старые снимки без признака нужно получить заново обычным запуском без `--snapshot`; при воспроизведении используются только сохранённые пометки.
 

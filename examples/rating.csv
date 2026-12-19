@@ -1,20 +1,20 @@
 ﻿rank,company,country,model,score,effort,api_provider_count,input_modalities,open_weights,url,is_reference
-1,Google,us,Gemini 4 Neon (Xhigh),61.5497642907825,xhigh,1,text;image;audio;video,False,https://artificialanalysis.ai/models/gemini-4-neon,False
-2,Anthropic,us,"Claude Opus 5.5 (Max, Default Fallback)",59.1249717392035,max,4,text;image,False,https://artificialanalysis.ai/models/claude-opus-5-5,False
-3,OpenAI,us,GPT-6.2 Sol (Max),57.2576209885477,max,1,text;image,False,https://artificialanalysis.ai/models/gpt-6-2-sol,False
-4,MiniMax,cn,MiniMax-M4 (Max),46.6982704751241,max,1,text;image,False,https://artificialanalysis.ai/models/minimax-m4,False
-5,Kimi,cn,Kimi K3.1 Pro,46.553633775429,max,19,text;image,True,https://artificialanalysis.ai/models/kimi-k3-1-pro,False
-6,Meta,us,Muse Wonder (Max),43.7263377513583,max,1,text;image;audio;video,False,https://artificialanalysis.ai/models/muse-wonder,False
-7,Alibaba,cn,Qwen4 Max,42.7904442277464,xhigh,1,text;image;video,False,https://artificialanalysis.ai/models/qwen4-max,False
-8,Z AI,cn,GLM-5.4 (Max),41.6819477980116,max,12,text;image;video,False,https://artificialanalysis.ai/models/glm-5-4,False
-9,StepFun,cn,Step 5,40.3986490634184,,1,text;image,False,https://artificialanalysis.ai/models/step-5,False
-10,Amazon,us,Amazon Ergo,38.0205690673569,,3,text,True,https://artificialanalysis.ai/models/amazon-ergo,False
-11,SpaceXAI,us,Grok 4.7 (Xhigh),35.3663261006589,xhigh,1,text;image,False,https://artificialanalysis.ai/models/grok-4-7,False
-12,Tencent,cn,Tencent Hy4,34.5713610139983,,1,text;image,True,https://artificialanalysis.ai/models/tencent-hy4,False
-13,InclusionAI,cn,Ling 3.2 Flash,32.6594496648168,,1,text;image;video,True,https://artificialanalysis.ai/models/ling-3-2-flash,False
-14,DeepSeek,cn,DeepSeek V4.1 Flash 1017 (Max),32.4041772319906,max,23,text;image,True,https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017,False
-15,Baidu,cn,ERNIE 5.5 Flash Preview,31.2872256906399,high,1,text,True,https://artificialanalysis.ai/models/ernie-5-5-flash,False
-16,Thinking Machines,us,Inkling 2 Small,30.6791832004009,,5,text;image,True,https://artificialanalysis.ai/models/inkling-2-small,False
-17,Xiaomi,cn,MiMo-V2.6-Pro,29.9402883598371,,4,text;image;audio;video,True,https://artificialanalysis.ai/models/mimo-v2-6-pro,False
-18,Mistral,fr,Mistral Large 4 (High),26.1249946754784,high,1,text;image,True,https://artificialanalysis.ai/models/mistral-large-4,False
-,Alibaba,cn,Qwen4 35B A3B (Xhigh),24.714610711491,xhigh,1,text;image;video,True,https://artificialanalysis.ai/models/qwen4-35b-a3b,True
+1,Google,us,Gemini 4 Neon (Xhigh),59.1047350754494,xhigh,1,text;image;audio;video,False,https://artificialanalysis.ai/models/gemini-4-neon,False
+2,Anthropic,us,"Claude Opus 5.5 (Max, Default Fallback)",55.1326026904028,max,4,text;image,False,https://artificialanalysis.ai/models/claude-opus-5-5,False
+3,OpenAI,us,GPT-6.2 Sol (Max),53.8089402758824,max,1,text;image,False,https://artificialanalysis.ai/models/gpt-6-2-sol,False
+4,Kimi,cn,Kimi K3.1 Pro,43.0565261944611,max,19,text;image,True,https://artificialanalysis.ai/models/kimi-k3-1-pro,False
+5,MiniMax,cn,MiniMax-M4 (Max),42.7126721186827,max,1,text;image,False,https://artificialanalysis.ai/models/minimax-m4,False
+6,Meta,us,Muse Wonder (Max),39.8816962357532,max,1,text;image;audio;video,False,https://artificialanalysis.ai/models/muse-wonder,False
+7,Alibaba,cn,Qwen4 Max,39.2375112348723,xhigh,1,text;image;video,False,https://artificialanalysis.ai/models/qwen4-max,False
+8,DeepSeek,cn,DeepSeek V4.1 Flash 1214 (Max),37.669652716048,max,19,text;image,True,https://artificialanalysis.ai/models/deepseek-v4-1-flash,False
+9,Z.ai,cn,GLM-5.4 (Max),37.1729820912623,max,14,text;image;video,False,https://artificialanalysis.ai/models/glm-5-4,False
+10,Mistral,fr,Mistral 5 Flash (Max),36.6653457101621,max,1,text;image,True,https://artificialanalysis.ai/models/mistral-5-0-flash,False
+11,StepFun,cn,Step 5,36.4501055933518,,1,text;image,False,https://artificialanalysis.ai/models/step-5,False
+12,Amazon,us,Amazon Ergo,34.830384422829,,3,text,True,https://artificialanalysis.ai/models/amazon-ergo,False
+13,SpaceXAI,us,Grok 4.7 (Xhigh),34.0058304066585,xhigh,1,text;image,False,https://artificialanalysis.ai/models/grok-4-7,False
+14,Tencent,cn,Tencent Hy4,32.2165328078716,,1,text;image,True,https://artificialanalysis.ai/models/tencent-hy4,False
+15,InclusionAI,cn,Ling 3.2 Flash,29.4666538313415,,1,text;image;video,True,https://artificialanalysis.ai/models/ling-3-2-flash,False
+16,Baidu,cn,ERNIE 5.5 Flash Preview,28.9112183936716,high,1,text,True,https://artificialanalysis.ai/models/ernie-5-5-flash,False
+17,Thinking Machines,us,Inkling 2 Small,27.7608015824852,,6,text;image,True,https://artificialanalysis.ai/models/inkling-2-small,False
+18,Xiaomi,cn,MiMo-V2.6-Pro,27.4263502861891,,4,text;image;audio;video,True,https://artificialanalysis.ai/models/mimo-v2-6-pro,False
+,Alibaba,cn,Qwen4 35B A3B (Xhigh),23.9178322499536,xhigh,5,text;image;video,True,https://artificialanalysis.ai/models/qwen4-35b-a3b,True

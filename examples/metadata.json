@@ -1,16 +1,16 @@
 {
   "source_url": "https://artificialanalysis.ai/models",
-  "fetched_at": "2026-12-14T04:24:19.777456+00:00",
-  "index_version": "5.0.2",
-  "catalog_entries": 800,
+  "fetched_at": "2026-12-19T11:44:19.278748+00:00",
+  "index_version": "5.1",
+  "catalog_entries": 812,
   "developers_shown": 18,
-  "minimum_score_inclusive": 24.714610711491,
+  "minimum_score_inclusive": 23.9178322499536,
   "score_filter": "at_least_reference_model",
   "score_status_filter": "any_finite_numeric",
   "public_api_required": true,
   "api_availability_field": "hostModelCount > 0 and aa_public_api_unavailable is False",
   "restricted_effort": {},
-  "snapshot_sha256": "bd2d44cc2a75e08a80771a6ec7e6e3eb77e614b4b29d28d4244d938a1465d20b",
+  "snapshot_sha256": "89c27d132004987ea85644ec9643c73e66b683f7f14c4d89ec78bfd1f4dcebb1",
   "layout": {
     "minimum_flag_value_gap_points": 7.0,
     "minimum_label_footer_gap_points": 9.95,
@@ -23,7 +23,7 @@
   "reference_model": {
     "slug": "qwen4-35b-a3b",
     "name": "Qwen4 35B A3B (Xhigh)",
-    "score": 24.714610711491,
+    "score": 23.9178322499536,
     "effort": "xhigh",
     "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
     "release_slug": "qwen4-35b-a3b"
@@ -36,16 +36,16 @@
   ],
   "public_api_markers": {
     "label": "No publicly available API",
-    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/075ur7wl0_zvd.js",
-    "source_sha256": "245b8883c64e684a70f30fed69028a1e02381cd8ec36cc282b75c911ec7aa64d",
+    "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/28f2uzdmpt0u1.js",
+    "source_sha256": "efb449080485fa0656c0e9ca2584d89d54df3555c26c3fcf8a68358def366f3b",
     "unavailable_model_ids": [
-      "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
-      "ebc6fe75-1350-43c7-b456-63c3a959bdee"
+      "2db6ab4b-a587-4043-ba77-09ce4d01d9cb",
+      "c3adb28a-21e0-4f9a-904f-264361f6dfad"
     ],
     "sources": [
       {
-        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/075ur7wl0_zvd.js",
-        "source_sha256": "245b8883c64e684a70f30fed69028a1e02381cd8ec36cc282b75c911ec7aa64d"
+        "source_url": "https://artificialanalysis.ai/_next/static/immutable/chunks/28f2uzdmpt0u1.js",
+        "source_sha256": "efb449080485fa0656c0e9ca2584d89d54df3555c26c3fcf8a68358def366f3b"
       }
     ]
   }
